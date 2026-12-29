@@ -1,20 +1,16 @@
 'use client'
 
 import { useTheme } from 'next-themes'
-import { useEffect, useState } from 'react'
+import { useHydrated } from '@/lib/use-hydrated'
 
 import darkSky from '@/images/backgrounds/dark/sky.png'
 import lightSky from '@/images/backgrounds/light/sky.png'
 
 export function HeroSection() {
   const { resolvedTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
+  const hydrated = useHydrated()
 
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  const skyBg = mounted && resolvedTheme === 'dark' ? darkSky.src : lightSky.src
+  const skyBg = hydrated && resolvedTheme === 'dark' ? darkSky.src : lightSky.src
 
   return (
     <div

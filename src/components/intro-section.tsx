@@ -2,21 +2,17 @@
 
 import Links from '@/components/links'
 import { useTheme } from 'next-themes'
-import { useEffect, useState } from 'react'
+import { useHydrated } from '@/lib/use-hydrated'
 
 import darkClouds from '@/images/backgrounds/dark/clouds.png'
 import lightClouds from '@/images/backgrounds/light/clouds.png'
 
 export function IntroSection() {
   const { resolvedTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
+  const hydrated = useHydrated()
 
   const cloudsBg =
-    mounted && resolvedTheme === 'dark' ? darkClouds.src : lightClouds.src
+    hydrated && resolvedTheme === 'dark' ? darkClouds.src : lightClouds.src
 
   return (
     <div

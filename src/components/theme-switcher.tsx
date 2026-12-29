@@ -2,20 +2,14 @@
 
 import { Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
-
-import * as React from 'react'
+import { useHydrated } from '@/lib/use-hydrated'
 
 export function ThemeSwitcher() {
   const { setTheme, theme } = useTheme()
-  const [mounted, setMounted] = React.useState(false)
-
-  // Wait for hydration to complete before rendering theme-dependent content
-  React.useEffect(() => {
-    setMounted(true)
-  }, [])
+  const hydrated = useHydrated()
 
   // Render a placeholder during SSR to prevent hydration mismatch
-  if (!mounted) {
+  if (!hydrated) {
     return (
       <button
         className="pixel-button flex items-center gap-2 text-xs sm:text-sm"

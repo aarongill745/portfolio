@@ -1,7 +1,15 @@
 import {
-  type IconType,
+  SiAmazondynamodb,
+  SiAmazonec2,
+  SiAmazonecs,
+  SiAmazonrds,
+  SiAmazons3,
+  SiAwslambda,
   SiCsharp,
   SiCss3,
+} from '@/components/brand-icons'
+import {
+  type IconType,
   SiDocker,
   SiHtml5,
   SiSpringboot,
@@ -14,12 +22,6 @@ import {
   SiPython,
   SiReact,
   SiRedis,
-  SiAmazonecs,
-  SiAmazonec2,
-  SiAmazons3,
-  SiAmazonrds,
-  SiAmazondynamodb,
-  SiAwslambda,
 } from '@icons-pack/react-simple-icons'
 
 const SKILLS: { field: string; skills: { skill: string; icon: IconType }[] }[] =

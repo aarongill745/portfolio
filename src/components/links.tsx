@@ -1,10 +1,5 @@
-import {
-  IconType,
-  SiGithub,
-  SiGmail,
-  SiLinkedin,
-  SiMedium,
-} from '@icons-pack/react-simple-icons'
+import { SiLinkedin } from '@/components/brand-icons'
+import { type IconType, SiGithub } from '@icons-pack/react-simple-icons'
 import { FileText } from 'lucide-react'
 import { RESUME } from '@/data/resume'
 

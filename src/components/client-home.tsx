@@ -3,19 +3,14 @@
 import { ThemeSwitcher } from '@/components/theme-switcher'
 import { HeroSection } from '@/components/hero-section'
 import { IntroSection } from '@/components/intro-section'
-import { useEffect, useState } from 'react'
+import { useHydrated } from '@/lib/use-hydrated'
 
 interface ClientHomeProps {
   children: React.ReactNode
 }
 
 export default function ClientHome({ children }: ClientHomeProps) {
-  const [mounted, setMounted] = useState(false)
-
-  // Avoid hydration mismatch by only rendering sprites after mount
-  useEffect(() => {
-    setMounted(true)
-  }, [])
+  const hydrated = useHydrated()
 
   const leftSprites = [
     {
@@ -61,7 +56,7 @@ export default function ClientHome({ children }: ClientHomeProps) {
     <div className="grid w-full grid-cols-1 xl:grid-cols-[1fr_750px_1fr]">
       {/* Left container - hidden on mobile */}
       <div className="bg-primary relative z-10 hidden overflow-visible xl:block">
-        {mounted &&
+        {hydrated &&
           leftSprites.map((sprite) => (
             <img
               key={sprite.src}
@@ -99,7 +94,7 @@ export default function ClientHome({ children }: ClientHomeProps) {
 
       {/* Right container - hidden on mobile */}
       <div className="bg-primary relative z-10 hidden overflow-visible xl:block">
-        {mounted &&
+        {hydrated &&
           rightSprites.map((sprite) => (
             <img
               key={sprite.src + '-right'}
